@@ -19,7 +19,7 @@ class User(db.Model):
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
 
-    # Relaciones
+    
     posts = relationship("Post", back_populates="user")
     comments = relationship("Comment", back_populates="user")
     likes = relationship("Like", back_populates="user")
@@ -47,7 +47,7 @@ class Post(db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
     is_archived: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
-    # Relaciones
+    
     user = relationship("User", back_populates="posts")
     comments = relationship("Comment", back_populates="post")
     likes = relationship("Like", back_populates="post")
@@ -72,7 +72,7 @@ class Comment(db.Model):
     text: Mapped[str] = mapped_column(Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
 
-    # Relaciones
+    
     user = relationship("User", back_populates="comments")
     post = relationship("Post", back_populates="comments")
 
@@ -94,10 +94,10 @@ class Like(db.Model):
     post_id: Mapped[int] = mapped_column(ForeignKey('post.id'), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
 
-    # Restricción única para evitar múltiples "me gusta" del mismo usuario en la misma publicación
+    # Para evitar múltiples "me gusta" del mismo usuario en la misma publicación
     __table_args__ = (UniqueConstraint('user_id', 'post_id', name='unique_like'),)
 
-    # Relaciones
+    
     user = relationship("User", back_populates="likes")
     post = relationship("Post", back_populates="likes")
 
